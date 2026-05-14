@@ -7,7 +7,7 @@
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h1><i class="bi bi-list-ul"></i> Каталог электрозапчастей</h1>
 
-    {% if user.is_authenticated and user.is_superuser %}
+    {% if user_role == 'admin' %}
     <a href="{% url 'products:product_create' %}" class="btn btn-success">
         <i class="bi bi-plus-circle"></i> Добавить электрозапчасть
     </a>
@@ -76,7 +76,7 @@
                         <th>Ед. изм.</th>
                         <th>Количество</th>
                         <th>Скидка</th>
-                        {% if user.is_authenticated and user.is_superuser %}
+                        {% if user_role == 'admin' %}
                         <th>Действия</th>
                         {% endif %}
                     </tr>
@@ -84,8 +84,8 @@
                 <tbody>
                     {% for product in page_obj %}
                     <tr
-                        class="product-row {% if product.discount > 15 %}discount-high{% endif %} {% if not product.is_available %}out-of-stock{% endif %} {% if user.is_authenticated and user.is_superuser %}admin-editable-row{% endif %}"
-                        {% if user.is_authenticated and user.is_superuser %}data-edit-url="{% url 'products:product_update' product.pk %}"{% endif %}>
+                        class="product-row {% if product.discount > 15 %}discount-high{% endif %} {% if not product.is_available %}out-of-stock{% endif %} {% if user_role == 'admin' %}admin-editable-row{% endif %}"
+                        {% if user_role == 'admin' %}data-edit-url="{% url 'products:product_update' product.pk %}"{% endif %}>
                         <td>
                             {% if product.image %}
                             <img src="{{ product.image.url }}" alt="{{ product.name }}"
@@ -113,7 +113,7 @@
                         <td>{{ product.unit.name }}</td>
                         <td>{{ product.quantity }}</td>
                         <td>{{ product.discount }}%</td>
-                        {% if user.is_authenticated and user.is_superuser %}
+                        {% if user_role == 'admin' %}
                         <td>
                             <div class="btn-group" role="group">
                                 <a href="{% url 'products:product_update' product.pk %}"

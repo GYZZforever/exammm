@@ -61,8 +61,13 @@
                             <i class="bi bi-list-ul"></i> Товары
                         </a>
                     </li>
-
-                </ul>
+                    {% if current_user_role == 'client' or current_user_role == 'manager' or current_user_role == 'admin' %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'orders:order_list' %}">
+                            <i class="bi bi-cart"></i> Заказы
+                        </a>
+                    </li>
+                    {% endif %}
 
                 <ul class="navbar-nav">
                     {% if user.is_authenticated %}
